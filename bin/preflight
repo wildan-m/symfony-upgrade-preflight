@@ -1,0 +1,21 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use Preflight\Command\AuditCommand;
+use Preflight\Command\SnapshotCommand;
+use Symfony\Component\Console\Application;
+
+foreach ([__DIR__ . '/../vendor/autoload.php', __DIR__ . '/../../../autoload.php'] as $autoload) {
+    if (is_file($autoload)) {
+        require $autoload;
+
+        break;
+    }
+}
+
+$application = new Application('preflight', '1.2.0');
+$application->add(new AuditCommand());
+$application->add(new SnapshotCommand());
+$application->run();

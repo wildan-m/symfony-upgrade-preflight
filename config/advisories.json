@@ -1,0 +1,34 @@
+{
+    "refreshed_at": "2026-08-30T00:00:00Z",
+    "advisories": {
+        "twig/twig": [
+            {
+                "id": "MER-2026-0141",
+                "cve": "CVE-2026-31118",
+                "title": "Sandbox escape through a chained property accessor",
+                "severity": "high",
+                "affected_versions": ">=3.0.0,<3.11.1",
+                "patched_versions": ">=3.11.1"
+            }
+        ],
+        "symfony/http-kernel": [
+            {
+                "id": "MER-2026-0155",
+                "cve": "CVE-2026-29907",
+                "title": "Cache poisoning via an unvalidated forwarded host header",
+                "severity": "medium",
+                "affected_versions": ">=6.0.0,<6.4.9",
+                "patched_versions": ">=6.4.9"
+            }
+        ],
+        "league/flysystem": [
+            {
+                "id": "MER-2026-0163",
+                "title": "Path traversal when writing to a prefixed adapter",
+                "severity": "critical",
+                "affected_versions": "<3.29.1",
+                "patched_versions": ">=3.29.1"
+            }
+        ]
+    }
+}

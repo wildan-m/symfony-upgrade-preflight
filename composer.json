@@ -1,0 +1,32 @@
+{
+    "name": "meridian/symfony-upgrade-preflight",
+    "description": "Pre-upgrade audit and staged upgrade planner for Composer-managed Symfony applications",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "composer/semver": "^3.4",
+        "symfony/console": "^6.4",
+        "symfony/yaml": "^6.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Preflight\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Preflight\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/preflight"
+    ],
+    "config": {
+        "sort-packages": true
+    }
+}

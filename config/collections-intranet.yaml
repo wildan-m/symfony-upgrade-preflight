@@ -1,0 +1,17 @@
+# Profile for the Meridian Collections intranet: a Symfony application that catalogues
+# objects, loans and conservation records across seven regional museum sites.
+framework:
+  package: symfony/framework-bundle
+  target: '6.4.11'
+
+advisories:
+  # Refreshed from the trusted feed into this file so the audit can run on the staging
+  # host, which has no outbound network access.
+  database: config/advisories.json
+
+# Paths captured by `snapshot:manifest build` before a maintenance window.
+snapshot:
+  artefacts:
+    - var/backup/collections.sql.gz
+    - var/backup/application.tar.gz
+    - var/backup/uploads.tar.gz
