@@ -38,7 +38,7 @@ final class BackupManifestTest extends TestCase
         self::assertSame([], $manifests->verify($manifest));
     }
 
-    public function testVerifyDetectsAChangedArtefact(): void
+    public function testVerifyDetectsAnArtefactOfAnotherSize(): void
     {
         $path = $this->workspace . '/collections.sql';
         file_put_contents($path, 'CREATE TABLE object_record (id INT);');
@@ -47,6 +47,22 @@ final class BackupManifestTest extends TestCase
         $manifest = $manifests->build([$path], 'pre-upgrade');
 
         file_put_contents($path, 'CREATE TABLE object_record (id BIGINT);');
+
+        $problems = $manifests->verify($manifest);
+
+        self::assertCount(1, $problems);
+        self::assertStringContainsString('size changed', $problems[0]);
+    }
+
+    public function testVerifyDetectsChangedContentOfTheSameSize(): void
+    {
+        $path = $this->workspace . '/collections.sql';
+        file_put_contents($path, 'CREATE TABLE object_record (id INT);');
+
+        $manifests = new BackupManifest();
+        $manifest = $manifests->build([$path], 'pre-upgrade');
+
+        file_put_contents($path, 'CREATE TABLE object_record (id BIT);');
 
         $problems = $manifests->verify($manifest);
 

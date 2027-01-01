@@ -1,0 +1,51 @@
+{
+    "_readme": ["This file is a reduced lock file used by the test suite."],
+    "content-hash": "0f1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e",
+    "packages": [
+        {
+            "name": "symfony/framework-bundle",
+            "version": "v6.3.12",
+            "type": "symfony-bundle",
+            "require": { "php": ">=8.1" }
+        },
+        {
+            "name": "meridian/conservation-bundle",
+            "version": "v2.4.0",
+            "type": "symfony-bundle",
+            "require": { "symfony/framework-bundle": "^6.3" }
+        },
+        {
+            "name": "meridian/loans-bundle",
+            "version": "v1.9.3",
+            "type": "symfony-bundle",
+            "require": { "symfony/framework-bundle": "~6.3.0" }
+        },
+        {
+            "name": "twig/twig",
+            "version": "v3.10.2",
+            "type": "library",
+            "require": { "php": ">=8.0" }
+        },
+        {
+            "name": "league/flysystem",
+            "version": "3.28.0",
+            "type": "library",
+            "require": { "php": ">=8.0.2" }
+        },
+        {
+            "name": "vendor/legacy-imagine",
+            "version": "1.2.0",
+            "type": "library",
+            "require": { "php": ">=7.4" },
+            "abandoned": "liip/imagine-bundle"
+        }
+    ],
+    "packages-dev": [
+        {
+            "name": "meridian/fixture-toolkit",
+            "version": "v0.8.1",
+            "type": "library",
+            "require": { "symfony/framework-bundle": "^6.3.0" }
+        }
+    ]
+}

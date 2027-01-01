@@ -62,6 +62,9 @@ final class BackupManifest
         foreach ($manifest['artefacts'] ?? [] as $entry) {
             $path = (string) ($entry['path'] ?? '');
 
+            // PHP remembers a file's size. Forget it, or a file that changed during this run looks untouched.
+            clearstatcache(true, $path);
+
             if (!is_file($path)) {
                 $problems[] = sprintf('missing: %s', $path);
                 continue;
