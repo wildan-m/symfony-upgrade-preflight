@@ -8,6 +8,10 @@ objects, loans and conservation records across seven regional museum sites. Ever
 happens inside a two-hour Sunday window with no second attempt, so the decision to open that
 window has to be made from evidence rather than optimism.
 
+> [!NOTE]
+> **Test data only.** The organisation, its packages and the advisories in
+> `config/advisories.json`, CVE numbers included, are made up. None of it is real client data.
+
 ## What it does
 
 - **Reads the lock file, not the manifest.** `composer.json` records intent; `composer.lock`
@@ -136,4 +140,4 @@ severity ranking, and snapshot digest verification against changed and deleted a
 
 ## License
 
-MIT.
+Proprietary, all rights reserved. The repository is public so the code can be read; using, copying or distributing it needs written permission. See [LICENSE](LICENSE).

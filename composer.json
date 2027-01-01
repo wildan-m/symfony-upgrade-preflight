@@ -2,7 +2,7 @@
     "name": "meridian/symfony-upgrade-preflight",
     "description": "Pre-upgrade audit and staged upgrade planner for Composer-managed Symfony applications",
     "type": "project",
-    "license": "MIT",
+    "license": "proprietary",
     "require": {
         "php": ">=8.1",
         "ext-json": "*",
